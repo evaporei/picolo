@@ -1,12 +1,16 @@
 pico-8 cartridge // http://www.pico-8.com
 version 43
 __lua__
+--main
 function _init()
 	_upd=update_game
 	_drw=draw_game
 	startgame()
+	pani={240,241,242,243}
+	t=0
 end
 function _update()
+	t+=1
 	_upd()
 end
 function _draw()
@@ -15,29 +19,69 @@ end
 function startgame()
 	px=4
 	py=4
+	pox=0
+	poy=0
 end
 -->8
+--update
 function update_game()
 	if btnp(⬅️) then
 		px-=1
+		pox=8
+		_upd=update_pturn
 	end
 	if btnp(➡️) then
 		px+=1
+		pox=-8
+		_upd=update_pturn
 	end
 	if btnp(⬆️) then
 		py-=1
+		poy=8
+		_upd=update_pturn
 	end
 	if btnp(⬇️) then
 		py+=1
+		poy=-8
+		_upd=update_pturn
+	end
+end
+function update_pturn()
+	if pox>0 then
+		pox-=1
+	end
+	if pox<0 then
+		pox+=1
+	end
+	if poy>0 then
+		poy-=1
+	end
+	if poy<0 then
+		poy+=1
+	end
+	if pox==0 and poy==0 then
+		_upd=update_game
 	end
 end
 -->8
+--draw
 function draw_game()
 	cls(0)
 	map()
+
+ --ghost ani
+	--drawspr(getframe(pani),px*8,py*8,9)
+	drawspr(getframe(pani),px*8+pox,py*8+poy,10)
+end
+-->8
+--tools
+function getframe(ani)
+	return ani[flr(t/8)%#ani+1]
+end
+function drawspr(_spr,_x,_y,_c)
 	palt(0,false)
-	pal(6,10)
-	spr(240,px*8,py*8)
+	pal(6,_c)
+	spr(_spr,_x,_y)
 	pal()
 end
 __gfx__
