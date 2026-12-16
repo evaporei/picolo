@@ -13,7 +13,7 @@ function _init()
 	
 	t=0
 end
-function _update()
+function _update60()
 	t+=1
 	_upd()
 end
@@ -48,7 +48,7 @@ function update_game()
 	end
 end
 function update_pturn()
-	pt=min(pt+0.1,1)
+	pt=min(pt+0.125,1)
 	
 	pox=psox*(1-pt)
 	poy=psoy*(1-pt)
@@ -69,7 +69,7 @@ end
 -->8
 --tools
 function getframe(ani)
-	return ani[flr(t/8)%#ani+1]
+	return ani[flr(t/15)%#ani+1]
 end
 function drawspr(_spr,_x,_y,_c)
 	palt(0,false)
