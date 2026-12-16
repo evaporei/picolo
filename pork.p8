@@ -25,6 +25,7 @@ function startgame()
 	px,py=4,4
 	--last move dir
 	pdx,pdy=0,0
+	prevx=0
 	--anim progr. 0..1
 	pt=1
 end
@@ -33,6 +34,7 @@ end
 function update_game()
 	for i = 1, 4 do
 		if btnp(i-1) then
+			if (i<3) prevx=i
 			pdx,pdy=dirx[i],diry[i]
 			px+=pdx
 			py+=pdy
@@ -56,17 +58,18 @@ function draw_game()
  --ghost ani
 	--drawspr(getframe(pani),px*8,py*8,9)
 	local o=8*(1-pt)
-	drawspr(getframe(pani),px*8-pdx*o,py*8-pdy*o,10)
+	local fp=prevx==1
+	drawspr(getframe(pani),px*8-pdx*o,py*8-pdy*o,10,fp)
 end
 -->8
 --tools
 function getframe(ani)
 	return ani[flr(t/15)%#ani+1]
 end
-function drawspr(_spr,_x,_y,_c)
+function drawspr(_spr,_x,_y,_c,_flip)
 	palt(0,false)
 	pal(6,_c)
-	spr(_spr,_x,_y)
+	spr(_spr,_x,_y,1,1,_flip)
 	pal()
 end
 __gfx__
