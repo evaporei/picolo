@@ -22,21 +22,18 @@ function _draw()
 end
 function startgame()
 --player
-	px=4
-	py=4
+	px,py=4,4
 	--offset
-	pox=0
-	poy=0
+	pox,poy=0,0
 	--start offset
-	psox=0
-	psoy=0
+	psox,psoy=0,0
 	--time
 	pt=0
 end
 -->8
 --update
 function update_game()
-	for i = 1, #dirx do
+	for i = 1, 4 do
 		if btnp(i-1) then
 			px+=dirx[i]
 			py+=diry[i]
