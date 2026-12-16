@@ -3,15 +3,16 @@ version 43
 __lua__
 --main
 function _init()
-	_upd=update_game
-	_drw=draw_game
-	startgame()
 	pani={240,241,242,243}
 	
 	dirx={-1,1,0,0}
 	diry={0,0,-1,1}
 	
 	t=0
+	_upd=update_game
+	_drw=draw_game
+	pmov=move_walk
+	startgame()
 end
 function _update60()
 	t+=1
@@ -25,7 +26,7 @@ function startgame()
 	px,py=4,4
 	--last move dir
 	pdx,pdy=0,0
-	prevx=0
+	pflip=false
 	--anim progr. 0..1
 	pt=1
 end
@@ -34,18 +35,21 @@ end
 function update_game()
 	for i = 1, 4 do
 		if btnp(i-1) then
-		 --flip
-			if (i<3) prevx=i
 			pdx,pdy=dirx[i],diry[i]
+		 if (pdx!=0) pflip=pdx<0
+			--timer/anim
+			pt=0
 			--move
+			_upd=update_pturn
 			local tle=mget(px+pdx,py+pdy)
-			if not fget(tle,0) then
+			if fget(tle,0) then
+				pmov=move_bump
+			else
 				px+=pdx
 				py+=pdy
-				--timer/anim
-				pt=0
-				_upd=update_pturn
+				pmov=move_walk
 			end
+			return
 		end
 	end
 end
@@ -56,6 +60,12 @@ function update_pturn()
 		_upd=update_game
 	end
 end
+function move_walk()
+	return 8*(1-pt)
+end
+function move_bump()
+	return -8*min(pt,1-pt)
+end
 -->8
 --draw
 function draw_game()
@@ -64,9 +74,8 @@ function draw_game()
 
  --ghost ani
 	--drawspr(getframe(pani),px*8,py*8,9)
-	local o=8*(1-pt)
-	local fp=prevx==1
-	drawspr(getframe(pani),px*8-pdx*o,py*8-pdy*o,10,fp)
+	local o=pmov()
+	drawspr(getframe(pani),px*8-pdx*o,py*8-pdy*o,10,pflip)
 end
 -->8
 --tools
