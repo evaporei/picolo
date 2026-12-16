@@ -23,32 +23,26 @@ end
 function startgame()
 --player
 	px,py=4,4
-	--offset
-	pox,poy=0,0
-	--start offset
-	psox,psoy=0,0
-	--time
-	pt=0
+	--last move dir
+	pdx,pdy=0,0
+	--anim progr. 0..1
+	pt=1
 end
 -->8
 --update
 function update_game()
 	for i = 1, 4 do
 		if btnp(i-1) then
-			px+=dirx[i]
-			py+=diry[i]
+			pdx,pdy=dirx[i],diry[i]
+			px+=pdx
+			py+=pdy
 			pt=0
-			psox,psoy=-dirx[i]*8,-diry[i]*8
-			pox,poy=psox,psoy
 			_upd=update_pturn
 		end
 	end
 end
 function update_pturn()
 	pt=min(pt+0.125,1)
-	
-	pox=psox*(1-pt)
-	poy=psoy*(1-pt)
 	if pt>=1 then
 		_upd=update_game
 	end
@@ -61,7 +55,8 @@ function draw_game()
 
  --ghost ani
 	--drawspr(getframe(pani),px*8,py*8,9)
-	drawspr(getframe(pani),px*8+pox,py*8+poy,10)
+	local o=8*(1-pt)
+	drawspr(getframe(pani),px*8-pdx*o,py*8-pdy*o,10)
 end
 -->8
 --tools
