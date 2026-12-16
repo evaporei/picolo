@@ -7,6 +7,10 @@ function _init()
 	_drw=draw_game
 	startgame()
 	pani={240,241,242,243}
+	
+	dirx={-1,1,0,0}
+	diry={0,0,-1,1}
+	
 	t=0
 end
 function _update()
@@ -17,49 +21,38 @@ function _draw()
 	_drw()
 end
 function startgame()
+--player
 	px=4
 	py=4
+	--offset
 	pox=0
 	poy=0
+	--start offset
+	psox=0
+	psoy=0
+	--time
+	pt=0
 end
 -->8
 --update
 function update_game()
-	if btnp(⬅️) then
-		px-=1
-		pox=8
-		_upd=update_pturn
-	end
-	if btnp(➡️) then
-		px+=1
-		pox=-8
-		_upd=update_pturn
-	end
-	if btnp(⬆️) then
-		py-=1
-		poy=8
-		_upd=update_pturn
-	end
-	if btnp(⬇️) then
-		py+=1
-		poy=-8
-		_upd=update_pturn
+	for i = 1, #dirx do
+		if btnp(i-1) then
+			px+=dirx[i]
+			py+=diry[i]
+			pt=0
+			psox,psoy=-dirx[i]*8,-diry[i]*8
+			pox,poy=psox,psoy
+			_upd=update_pturn
+		end
 	end
 end
 function update_pturn()
-	if pox>0 then
-		pox-=1
-	end
-	if pox<0 then
-		pox+=1
-	end
-	if poy>0 then
-		poy-=1
-	end
-	if poy<0 then
-		poy+=1
-	end
-	if pox==0 and poy==0 then
+	pt=min(pt+0.1,1)
+	
+	pox=psox*(1-pt)
+	poy=psoy*(1-pt)
+	if pt>=1 then
 		_upd=update_game
 	end
 end
