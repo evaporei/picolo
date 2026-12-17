@@ -33,7 +33,7 @@ end
 -->8
 --update
 function update_game()
-	for i = 1, 4 do
+	for i=1,4 do
 		if btnp(i-1) then
 			pdx,pdy=dirx[i],diry[i]
 		 if (pdx!=0) pflip=pdx<0
