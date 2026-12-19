@@ -34,9 +34,7 @@ end
 -->8
 --update
 function update_game()
-	if lastbtn==-1 then
-		lastbtn=getbtn()
-	end
+	lastbtn=lastbtn or getbtn()
 	if lastbtn==-1 then
 		return
 	end
@@ -64,9 +62,7 @@ function update_game()
 	return
 end
 function update_pturn()
-	if lastbtn==-1 then
-		lastbtn=getbtn()
-	end
+	lastbtn=lastbtn or getbtn()
 	--anim
 	pt=min(pt+0.125,1)
 	if pt>=1 then
@@ -97,7 +93,6 @@ function getbtn()
 			return i
 		end
 	end
-	return -1
 end
 -->8
 --draw
