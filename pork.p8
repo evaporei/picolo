@@ -24,6 +24,7 @@ end
 function startgame()
 --player
 	px,py=1,1
+	lastbtn=-1
 	--last move dir
 	pdx,pdy=0,0
 	pflip=false
@@ -33,30 +34,39 @@ end
 -->8
 --update
 function update_game()
-	for i=1,4 do
-		if btnp(i-1) then
-			pdx,pdy=dirx[i],diry[i]
-		 if (pdx!=0) pflip=pdx<0
-			--timer/anim
-			pt=0
-			--move
-			_upd=update_pturn
-			local tle=mget(px+pdx,py+pdy)
-			if fget(tle,0) then
-				pmov=move_bump
-				if fget(tle,1) then
-					trig_bump(tle,px+pdx,py+pdy)
-				end
-			else
-				px+=pdx
-				py+=pdy
-				pmov=move_walk
-			end
-			return
-		end
+	if lastbtn==-1 then
+		lastbtn=getbtn()
 	end
+	if lastbtn==-1 then
+		return
+	end
+	local i=lastbtn
+	pdx,pdy=dirx[i],diry[i]
+ if pdx!=0 then
+ 	pflip=pdx<0
+ end
+	--timer/anim
+	pt=0
+	--move
+	_upd=update_pturn
+	local tle=mget(px+pdx,py+pdy)
+	if fget(tle,0) then
+		pmov=move_bump
+		if fget(tle,1) then
+			trig_bump(tle,px+pdx,py+pdy)
+		end
+	else
+		px+=pdx
+		py+=pdy
+		pmov=move_walk
+	end
+	lastbtn=-1
+	return
 end
 function update_pturn()
+	if lastbtn==-1 then
+		lastbtn=getbtn()
+	end
 	--anim
 	pt=min(pt+0.125,1)
 	if pt>=1 then
@@ -80,6 +90,14 @@ function trig_bump(tle,dstx,dsty)
 		--door
 		mset(dstx,dsty,1)
 	end
+end
+function getbtn()
+	for i=1,4 do
+		if btnp(i-1) then
+			return i
+		end
+	end
+	return -1
 end
 -->8
 --draw
