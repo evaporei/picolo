@@ -24,7 +24,6 @@ end
 function startgame()
 --player
 	px,py=1,1
-	lastbtn=-1
 	--last move dir
 	pdx,pdy=0,0
 	pflip=false
@@ -35,7 +34,7 @@ end
 --update
 function update_game()
 	lastbtn=lastbtn or getbtn()
-	if lastbtn==-1 then
+	if not lastbtn then
 		return
 	end
 	local i=lastbtn
@@ -58,7 +57,7 @@ function update_game()
 		py+=pdy
 		pmov=move_walk
 	end
-	lastbtn=-1
+	lastbtn=nil
 	return
 end
 function update_pturn()
